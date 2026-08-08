@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MORNAT CASINO • Coin Flip & History</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%23b8860b'/%3E%3Cpath d='M30 45 L50 25 L70 45 L70 75 L30 75 Z' fill='%23f5c443'/%3E%3Ctext x='50' y='70' font-size='42' font-weight='900' font-family='Orbitron, sans-serif' fill='%23000' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; user-select: none; }
+        body { background-color: #05070e; color: #ffffff; min-height: 100vh; overflow-x: hidden; }
+        .app-container { display: flex; min-height: 100vh; }
+        .sidebar { width: 260px; background: #090d18; border-right: 1px solid rgba(255, 255, 255, 0.05); padding: 24px 16px; display: flex; flex-direction: column; justify-content: space-between; }
+        .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 28px; padding-left: 8px; }
+        .brand-logo-vector { width: 44px; height: 44px; border-radius: 50%; background: radial-gradient(circle, #fcd34d 0%, #b45309 100%); display: flex; align-items: center; justify-content: center; color: #000; font-weight: 900; font-family: 'Orbitron', sans-serif; font-size: 20px; box-shadow: 0 0 15px rgba(245, 196, 67, 0.4); border: 2px solid #f5c443; position: relative; flex-shrink: 0; }
+        .brand-logo-vector i { position: absolute; top: 4px; font-size: 10px; color: #000; }
+        .brand-text h2 { font-family: 'Orbitron', sans-serif; font-size: 18px; letter-spacing: 2px; }
+        .brand-text small { color: #eab308; font-size: 10px; letter-spacing: 3px; font-weight: 700; }
+        .nav-menu { display: flex; flex-direction: column; gap: 12px; }
+        .nav-item { display: flex; align-items: center; gap: 14px; padding: 14px 18px; color: #64748b; text-decoration: none; border-radius: 12px; font-size: 13px; font-weight: 700; transition: all 0.2s ease; cursor: pointer; }
+        .nav-item:hover { color: #fff; background: rgba(255, 255, 255, 0.03); }
+        .nav-item.active { color: #2563eb; background: rgba(37, 99, 235, 0.1); border: 1px solid rgba(37, 99, 235, 0.3); box-shadow: inset 0 0 12px rgba(37, 99, 235, 0.15); }
+        .sidebar-stats { background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 14px; padding: 14px; margin-top: 20px; display: flex; flex-direction: column; gap: 10px; }
+        .sidebar-stats-item { display: flex; justify-content: space-between; align-items: center; font-size: 11px; }
+        .sidebar-stats-item span { color: #64748b; font-weight: 600; }
+        .sidebar-stats-item strong { color: #eab308; font-size: 12px; }
+        .sidebar-stats-item strong.loss-val { color: #ef4444; }
+        .sidebar-promo { background: radial-gradient(circle at top, #131c31 0%, #0b1120 100%); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 16px; padding: 18px; text-align: center; margin-top: auto; }
+        .promo-icon { font-size: 30px; margin-bottom: 6px; }
+        .sidebar-promo h4 { color: #eab308; font-size: 12px; letter-spacing: 1px; }
+        .sidebar-promo p { color: #64748b; font-size: 11px; margin-top: 2px; }
+        .main-wrapper { flex: 1; display: flex; flex-direction: column; padding: 20px 28px; gap: 20px; }
+        .top-bar { display: flex; justify-content: space-between; align-items: center; background: #090d18; border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 14px; padding: 12px 20px; position: relative; }
+        .online-players-bar { display: flex; align-items: center; gap: 12px; background: rgba(34, 197, 94, 0.05); border: 1px solid rgba(34, 197, 94, 0.2); padding: 6px 16px; border-radius: 20px; }
+        .online-dot { width: 8px; height: 8px; background: #22c55e; border-radius: 50%; box-shadow: 0 0 10px #22c55e; animation: pulse 1.5s infinite; }
+        @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.4; } 100% { opacity: 1; } }
+        .online-text { font-size: 11px; font-weight: 700; color: #22c55e; }
+        .online-avatars-container { display: flex; align-items: center; }
+        .online-user-avatar { width: 26px; height: 26px; border-radius: 50%; border: 2px solid #090d18; object-fit: cover; margin-left: -6px; background: #111; }
+        .online-user-avatar:first-child { margin-left: 0; }
+        .user-header-info { display: flex; align-items: center; gap: 16px; position: relative; }
+        .balance-card { background: #04060c; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 10px; padding: 6px 16px; text-align: right; }
+        .balance-card .lbl { font-size: 9px; color: #64748b; font-weight: 700; letter-spacing: 1px; display: block; }
+        .balance-card .val { font-size: 16px; font-weight: 800; color: #fff; display: flex; align-items: center; gap: 6px; }
+        .coin-gold { color: #eab308; }
+        .btn-deposit { background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; border: none; padding: 10px 20px; border-radius: 8px; font-weight: 700; font-size: 12px; cursor: pointer; }
+        .profile-avatar-wrapper { cursor: pointer; width: 40px; height: 40px; border-radius: 50%; overflow: hidden; border: 2px solid rgba(255, 255, 255, 0.1); background: #111; flex-shrink: 0; }
+        .profile-avatar-wrapper img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .profile-dropdown-menu { position: absolute; top: 55px; right: 0; background: #090d18; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 12px; width: 180px; box-shadow: 0 10px 25px rgba(0,0,0,0.5); z-index: 100; display: flex; flex-direction: column; gap: 10px; }
+        .dropdown-user-info { border-bottom: 1px solid rgba(255, 255, 255, 0.05); padding-bottom: 8px; }
+        .dropdown-user-info strong { display: block; font-size: 13px; color: #fff; }
+        .dropdown-user-info small { font-size: 10px; color: #eab308; font-weight: 700; }
+        .btn-logout-dropdown { background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.3); color: #ef4444; padding: 8px; border-radius: 8px; font-size: 11px; font-weight: 700; cursor: pointer; width: 100%; display: flex; align-items: center; justify-content: center; gap: 6px; }
+        .content-grid { display: grid; grid-template-columns: 1fr 340px; gap: 20px; flex: 1; }
+        .game-arena { background: radial-gradient(circle at top, #0f172a 0%, #090d18 100%); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 16px; padding: 32px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; }
+        .coming-soon-box { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; text-align: center; gap: 16px; }
+        .coming-soon-box i { font-size: 50px; color: #eab308; }
+        .coming-soon-box h2 { font-family: 'Orbitron', sans-serif; font-size: 24px; color: #fff; letter-spacing: 2px; }
+        .arena-header { text-align: center; }
+        .arena-header h1 { font-family: 'Orbitron', sans-serif; letter-spacing: 6px; font-size: 22px; color: #fff; }
+        .arena-header h3 { font-family: 'Orbitron', sans-serif; color: #2563eb; font-size: 12px; letter-spacing: 4px; margin-top: 2px; }
+        .flip-stage { display: flex; align-items: center; gap: 40px; margin: 20px 0; }
+        .choice-card { width: 140px; height: 140px; background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s ease; }
+        .choice-card.active { border-color: #2563eb; background: rgba(37, 99, 235, 0.1); box-shadow: 0 0 20px rgba(37, 99, 235, 0.2); }
+        .choice-icon { font-size: 24px; color: #64748b; margin-bottom: 8px; }
+        .choice-card.active .choice-icon { color: #2563eb; }
+        .choice-card h2 { font-size: 16px; letter-spacing: 1px; }
+        .choice-card .chance { font-size: 12px; color: #2563eb; font-weight: 700; margin-top: 4px; }
+        .coin-container { position: relative; width: 150px; height: 150px; perspective: 1000px; }
+        .coin-glow { position: absolute; width: 100%; height: 20px; bottom: -10px; background: radial-gradient(ellipse, rgba(37, 99, 235, 0.6) 0%, transparent 70%); }
+        .coin { width: 100%; height: 100%; position: relative; transform-style: preserve-3d; transition: transform 1s ease-out; }
+        .coin-face { position: absolute; width: 100%; height: 100%; border-radius: 50%; backface-visibility: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 4px solid #f5c443; background: radial-gradient(circle, #fcd34d 0%, #b45309 100%); box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.5), 0 0 25px rgba(245, 196, 67, 0.3); color: #000; font-family: 'Orbitron', sans-serif; font-weight: 900; }
+        .coin-front { transform: rotateY(0deg); }
+        .coin-back { transform: rotateY(180deg); }
+        .coin-crown { font-size: 32px; }
+        .coin-face span { font-size: 36px; margin-top: -5px; }
+        .bet-controls-box { width: 100%; max-width: 500px; }
+        .bet-label { font-size: 10px; color: #64748b; font-weight: 700; letter-spacing: 1px; display: block; margin-bottom: 6px; }
+        .input-and-multipliers { display: flex; gap: 8px; background: #04060c; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 10px; padding: 6px; margin-bottom: 16px; }
+        .input-wrapper { flex: 1; display: flex; align-items: center; gap: 10px; padding-left: 10px; }
+        .input-wrapper input { background: transparent; border: none; color: #fff; font-size: 16px; font-weight: 700; outline: none; width: 100%; }
+        .multiplier-btns { display: flex; gap: 4px; }
+        .multiplier-btns button { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.05); color: #94a3b8; padding: 8px 12px; border-radius: 6px; font-size: 11px; font-weight: 700; cursor: pointer; }
+        .btn-flip { width: 100%; padding: 16px; background: linear-gradient(135deg, #2563eb, #1d4ed8); border: none; border-radius: 12px; color: #fff; font-family: 'Orbitron', sans-serif; font-size: 16px; font-weight: 800; letter-spacing: 2px; cursor: pointer; box-shadow: 0 0 25px rgba(37, 99, 235, 0.4); }
+        .sub-instruction { text-align: center; font-size: 12px; color: #64748b; margin-top: 10px; }
+        .history-arena-box { width: 100%; }
+        .history-arena-box h2 { font-family: 'Orbitron', sans-serif; font-size: 20px; color: #fff; margin-bottom: 16px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); padding-bottom: 10px; }
+        .right-panel { background: #090d18; border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; height: 100%; }
+        .panel-tabs { display: flex; background: #04060c; border-radius: 10px; padding: 4px; gap: 4px; margin-bottom: 14px; }
+        .tab-btn { flex: 1; background: transparent; border: none; color: #64748b; padding: 8px 4px; border-radius: 8px; font-size: 10px; font-weight: 700; cursor: pointer; }
+        .tab-btn.active { background: #2563eb; color: #fff; }
+        .tab-content { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+        .hidden-tab { display: none !important; }
+        .history-list { display: flex; flex-direction: column; gap: 8px; overflow-y: auto; max-height: 420px; }
+        .history-item { display: flex; justify-content: space-between; align-items: center; background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.04); padding: 10px 14px; border-radius: 10px; }
+        .history-left { display: flex; align-items: center; gap: 10px; }
+        .history-avatar { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; border: 1px solid rgba(255, 255, 255, 0.2); background: #111; flex-shrink: 0; display: block; }
+        .history-badge { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; flex-shrink: 0; }
+        .history-badge.deposit { background: rgba(34, 197, 94, 0.15); color: #22c55e; border: 1px solid rgba(34, 197, 94, 0.3); }
+        .history-meta strong { font-size: 12px; display: block; }
+        .history-meta small { font-size: 10px; color: #64748b; }
+        .history-right { text-align: right; }
+        .history-right .amount.win, .history-right .amount.deposit { color: #22c55e; font-weight: 700; font-size: 12px; }
+        .history-right .amount.loss { color: #ef4444; font-weight: 700; font-size: 12px; }
+        .history-right .bet-val { font-size: 10px; color: #64748b; }
+        .chat-container { display: flex; flex-direction: column; height: 100%; justify-content: space-between; }
+        .chat-messages { display: flex; flex-direction: column; gap: 10px; overflow-y: auto; max-height: 380px; padding-right: 4px; }
+        .chat-msg { background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.04); padding: 8px 10px; border-radius: 8px; font-size: 12px; }
+        .chat-msg.system-msg { background: rgba(37, 99, 235, 0.1); border-color: rgba(37, 99, 235, 0.3); color: #60a5fa; font-size: 11px; }
+        .chat-author { display: flex; align-items: center; gap: 6px; margin-bottom: 2px; }
+        .chat-author strong { font-size: 11px; color: #94a3b8; }
+        .chat-author.admin-author strong { color: #f5c443; }
+        .admin-badge { background: linear-gradient(135deg, #eab308, #b45309); color: #000; font-size: 8px; font-weight: 900; padding: 1px 5px; border-radius: 4px; font-family: 'Orbitron', sans-serif; }
+        .chat-time { font-size: 9px; color: #475569; margin-left: auto; }
+        .chat-text { color: #e2e8f0; word-break: break-word; }
+        .chat-input-box { display: flex; gap: 6px; margin-top: 10px; background: #04060c; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 8px; padding: 4px; }
+        .chat-input-box input { flex: 1; background: transparent; border: none; color: #fff; padding: 6px 8px; font-size: 12px; outline: none; }
+        .btn-send-chat { background: #2563eb; color: #fff; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 12px; }
+        .ticket-item { background: rgba(37, 99, 235, 0.05); border: 1px solid rgba(37, 99, 235, 0.2); padding: 10px; border-radius: 10px; cursor: pointer; transition: all 0.2s; margin-bottom: 8px; }
+        .ticket-item:hover { background: rgba(37, 99, 235, 0.15); }
+        .ticket-item-header { display: flex; justify-content: space-between; font-size: 11px; font-weight: 700; margin-bottom: 4px; }
+        .ticket-item-id { color: #eab308; }
+        .ticket-item-user { color: #fff; }
+        .ticket-item-sub { font-size: 10px; color: #94a3b8; }
+        .active-ticket-box { display: flex; flex-direction: column; height: 100%; justify-content: space-between; }
+        .ticket-top-bar { background: rgba(234, 179, 8, 0.1); border: 1px solid rgba(234, 179, 8, 0.2); border-radius: 8px; padding: 8px 10px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 11px; }
+        .btn-back-tickets { background: rgba(255,255,255,0.05); border: none; color: #94a3b8; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-size: 10px; }
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(5, 7, 14, 0.85); backdrop-filter: blur(12px); z-index: 1000; display: flex; align-items: center; justify-content: center; }
+        .deposit-modal { background: radial-gradient(circle at top, #0f172a 0%, #090d18 100%); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 20px; width: 100%; max-width: 440px; padding: 28px; box-shadow: 0 20px 50px rgba(0,0,0,0.8), 0 0 30px rgba(37, 99, 235, 0.2); position: relative; }
+        .modal-close-btn { position: absolute; top: 20px; right: 20px; background: rgba(255, 255, 255, 0.05); border: none; color: #94a3b8; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+        .modal-header { text-align: center; margin-bottom: 20px; }
+        .modal-header h2 { font-family: 'Orbitron', sans-serif; font-size: 20px; color: #fff; letter-spacing: 2px; }
+        .modal-header p { font-size: 12px; color: #64748b; margin-top: 4px; }
+        .deposit-notice { background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); border-radius: 12px; padding: 14px; color: #ef4444; font-size: 12px; text-align: center; margin-bottom: 16px; line-height: 1.4; }
+        .deposit-form-group { margin-bottom: 16px; text-align: left; }
+        .deposit-form-group label { display: block; font-size: 11px; font-weight: 700; color: #64748b; margin-bottom: 6px; letter-spacing: 1px; }
+        .deposit-select, .deposit-input { width: 100%; background: #04060c; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 10px; padding: 12px 14px; color: #fff; font-size: 14px; outline: none; }
+        .converter-box { background: rgba(234, 179, 8, 0.05); border: 1px dashed rgba(234, 179, 8, 0.3); border-radius: 12px; padding: 14px; text-align: center; margin-bottom: 20px; }
+        .converter-box span { font-size: 11px; color: #eab308; font-weight: 700; display: block; }
+        .converter-box strong { font-size: 22px; color: #fff; font-family: 'Orbitron', sans-serif; margin-top: 4px; display: block; }
+        .btn-submit-deposit { width: 100%; padding: 14px; background: linear-gradient(135deg, #2563eb, #1d4ed8); border: none; border-radius: 12px; color: #fff; font-family: 'Orbitron', sans-serif; font-size: 14px; font-weight: 800; letter-spacing: 1px; cursor: pointer; box-shadow: 0 4px 20px rgba(37, 99, 235, 0.4); }
+        .bottom-features { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; background: #090d18; border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 14px; padding: 16px; }
+        .feature-item { display: flex; align-items: center; gap: 12px; }
+        .feature-icon { font-size: 20px; color: #2563eb; }
+        .feature-item strong { font-size: 12px; display: block; }
+        .feature-item p { font-size: 10px; color: #64748b; }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-logo-vector"><i class="fa-solid fa-crown"></i><span>M</span></div>
+                <div class="brand-text"><h2>MORNAT</h2><small>CASINO</small></div>
+            </div>
+            <nav class="nav-menu">
+                <div class="nav-item active" id="navCoinFlip"><i class="fa-solid fa-coins"></i><span>COIN FLIP</span></div>
+                <div class="nav-item" id="navGames"><i class="fa-solid fa-gamepad"></i><span>GAMES</span></div>
+                <div class="nav-item" id="navHistory"><i class="fa-solid fa-clock-rotate-left"></i><span>HISTORY</span></div>
+            </nav>
+            <div class="sidebar-stats">
+                <div class="sidebar-stats-item"><span>Total Flips:</span><strong id="statTotalFlips">0</strong></div>
+                <div class="sidebar-stats-item"><span>Coins Won:</span><strong id="statTotalWon">0 🪙</strong></div>
+                <div class="sidebar-stats-item"><span>Coins Lost:</span><strong id="statTotalLost" class="loss-val">0 🪙</strong></div>
+            </div>
+            <div class="sidebar-promo"><div class="promo-icon">💰</div><h4>VIRTUAL COINS</h4><p>Play, Win, Enjoy!</p></div>
+        </aside>
+        <div class="main-wrapper">
+            <header class="top-bar">
+                <div class="online-players-bar">
+                    <div class="online-dot"></div>
+                    <span class="online-text"><span id="onlineCount">1</span> ONLINE</span>
+                    <div class="online-avatars-container" id="onlineAvatarsList"></div>
+                </div>
+                <div class="user-header-info">
+                    <div class="balance-card">
+                        <span class="lbl">BALANCE</span>
+                        <div class="val"><span id="mainBalance">0.00</span><i class="fa-solid fa-coins coin-gold"></i></div>
+                    </div>
+                    <button class="btn-deposit" id="openDepositModalBtn">+ DEPOSIT</button>
+                    <div class="profile-avatar-wrapper" id="profileAvatarBtn" title="Profile Menu"><img id="mainAvatar" src="" alt="Avatar"></div>
+                    <div class="profile-dropdown-menu hidden-tab" id="profileDropdown">
+                        <div class="dropdown-user-info"><strong id="dropdownUsername">User</strong><small id="dropdownRole">PLAYER</small></div>
+                        <button class="btn-logout-dropdown" id="logoutButton"><i class="fa-solid fa-right-from-bracket"></i> LOG OUT</button>
+                    </div>
+                </div>
+            </header>
+            <div class="content-grid">
+                <main class="game-arena" id="coinFlipArena">
+                    <div class="arena-header"><h1>M O R N A T</h1><h3>COIN FLIP</h3></div>
+                    <div class="flip-stage">
+                        <div class="choice-card active" id="headsCard"><div class="choice-icon"><i class="fa-solid fa-scale-balanced"></i></div><h2>HEADS</h2><span class="chance">50%</span></div>
+                        <div class="coin-container">
+                            <div class="coin-glow"></div>
+                            <div class="coin" id="coinElement">
+                                <div class="coin-face coin-front"><i class="fa-solid fa-crown coin-crown"></i><span>M</span></div>
+                                <div class="coin-face coin-back"><i class="fa-solid fa-shield-halved coin-crown"></i><span>T</span></div>
+                            </div>
+                        </div>
+                        <div class="choice-card" id="tailsCard"><div class="choice-icon"><i class="fa-solid fa-shield-halved"></i></div><h2>TAILS</h2><span class="chance">50%</span></div>
+                    </div>
+                    <div class="bet-controls-box">
+                        <span class="bet-label">BET AMOUNT</span>
+                        <div class="input-and-multipliers">
+                            <div class="input-wrapper"><i class="fa-solid fa-coins coin-gold"></i><input type="number" id="betAmount" value="100" min="1"></div>
+                            <div class="multiplier-btns">
+                                <button type="button" id="btnMin">MIN</button>
+                                <button type="button" id="btnHalf">1/2</button>
+                                <button type="button" id="btnDouble">2X</button>
+                                <button type="button" id="btnMax">MAX</button>
+                            </div>
+                        </div>
+                        <button id="flipButton" class="btn-flip"><i class="fa-solid fa-angles-right"></i> FLIP COIN <i class="fa-solid fa-angles-right"></i></button>
+                        <p id="gameMessage" class="sub-instruction">Choose your side and flip!</p>
+                    </div>
+                </main>
+                <main class="game-arena hidden-tab" id="gamesArena">
+                    <div class="coming-soon-box"><i class="fa-solid fa-gamepad"></i><h2>More coming soon...</h2></div>
+                </main>
+                <main class="game-arena hidden-tab" id="historyArena">
+                    <div class="history-arena-box">
+                        <h2><i class="fa-solid fa-clock-rotate-left"></i> Deposit History</h2>
+                        <div class="history-list" id="personalHistoryPageList"></div>
+                    </div>
+                </main>
+                <aside class="right-panel">
+                    <div class="panel-tabs">
+                        <button class="tab-btn active" id="tabHistoryBtn"><i class="fa-regular fa-clock"></i> RECENT</button>
+                        <button class="tab-btn" id="tabChatBtn"><i class="fa-regular fa-comments"></i> CHAT</button>
+                        <button class="tab-btn" id="tabTicketsBtn"><i class="fa-solid fa-ticket"></i> TICKETS</button>
+                    </div>
+                    <div class="tab-content" id="historyTabContent"><div class="history-list" id="historyList"></div></div>
+                    <div class="tab-content hidden-tab" id="chatTabContent">
+                        <div class="chat-container">
+                            <div class="chat-messages" id="chatMessages"></div>
+                            <div class="chat-input-box">
+                                <input type="text" id="chatInput" placeholder="Type a message..." autocomplete="off">
+                                <button class="btn-send-chat" id="sendChatBtn"><i class="fa-solid fa-paper-plane"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-content hidden-tab" id="ticketsTabContent">
+                        <div id="ticketListView"><div class="history-list" id="ticketList"></div></div>
+                        <div id="ticketChatView" class="hidden-tab active-ticket-box">
+                            <div class="ticket-top-bar"><span id="activeTicketTitle">Ticket #1234</span><button class="btn-back-tickets" id="btnBackToTicketList">⬅ Back</button></div>
+                            <div class="chat-messages" id="ticketChatMessages"></div>
+                            <div class="chat-input-box">
+                                <input type="text" id="ticketChatInput" placeholder="Ticket message..." autocomplete="off">
+                                <button class="btn-send-chat" id="sendTicketChatBtn"><i class="fa-solid fa-paper-plane"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+            <footer class="bottom-features">
+                <div class="feature-item"><i class="fa-solid fa-shield-heart feature-icon"></i><div><strong>FAIR GAME</strong><p>Provably fair system</p></div></div>
+                <div class="feature-item"><i class="fa-solid fa-scale-balanced feature-icon"></i><div><strong>50 / 50 CHANCE</strong><p>Heads or Tails</p></div></div>
+                <div class="feature-item"><i class="fa-solid fa-bolt feature-icon"></i><div><strong>INSTANT PAYOUTS</strong><p>Win instantly</p></div></div>
+                <div class="feature-item"><i class="fa-solid fa-lock feature-icon"></i><div><strong>SAFE & SECURE</strong><p>Protected funds</p></div></div>
+            </footer>
+        </div>
+    </div>
+    <div class="modal-overlay hidden-tab" id="depositModal">
+        <div class="deposit-modal">
+            <button class="modal-close-btn" id="closeDepositModalBtn"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-header"><h2>DEPOSIT COINS</h2><p>Convert Robux into Mornat Coins</p></div>
+            <div class="deposit-notice hidden-tab" id="noAdminNotice"><i class="fa-solid fa-triangle-exclamation"></i><p>Admins are offline!</p></div>
+            <div id="depositFormBox">
+                <div class="deposit-form-group"><label>SELECT ONLINE ADMIN</label><select class="deposit-select" id="onlineAdminSelect"></select></div>
+                <div class="deposit-form-group"><label>ROBUX AMOUNT</label><input type="number" class="deposit-input" id="robuxInput" value="100" min="100"></div>
+                <div class="converter-box"><span>YOU WILL RECEIVE (2 Robux = 1 Coin):</span><strong id="convertedCoinsText">50.00 Coins 🪙</strong></div>
+                <button class="btn-submit-deposit" id="submitDepositBtn">CREATE DEPOSIT TICKET</button>
+            </div>
+        </div>
+    </div>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>

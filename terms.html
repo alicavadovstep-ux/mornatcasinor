@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MORNAT CASINO • Terms of Service</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%23b8860b'/%3E%3Cpath d='M30 45 L50 25 L70 45 L70 75 L30 75 Z' fill='%23f5c443'/%3E%3Ctext x='50' y='70' font-size='42' font-weight='900' font-family='Orbitron, sans-serif' fill='%23000' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: #05070e;
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .terms-container {
+            background: radial-gradient(circle at top, #0f172a 0%, #090d18 100%);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            width: 100%;
+            max-width: 600px;
+            padding: 36px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.8), 0 0 30px rgba(37, 99, 235, 0.15);
+        }
+
+        .terms-header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .terms-header h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 22px;
+            letter-spacing: 2px;
+            color: #fff;
+            margin-bottom: 6px;
+        }
+
+        .terms-header p {
+            font-size: 12px;
+            color: #64748b;
+        }
+
+        .terms-body {
+            background: #04060c;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 20px;
+            max-height: 300px;
+            overflow-y: auto;
+            margin-bottom: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .term-section h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 13px;
+            color: #eab308;
+            margin-bottom: 4px;
+        }
+
+        .term-section p {
+            font-size: 12px;
+            color: #94a3b8;
+            line-height: 1.5;
+        }
+
+        .btn-accept {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            border: none;
+            border-radius: 12px;
+            color: #fff;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(37, 99, 235, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .btn-accept:hover {
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="terms-container">
+        <div class="terms-header">
+            <h1>TERMS OF SERVICE</h1>
+            <p>Please read our platform rules carefully before proceeding.</p>
+        </div>
+
+        <div class="terms-body">
+            <div class="term-section">
+                <h3>1. Virtual Currency & Fair Play</h3>
+                <p>All coins used on Mornat Casino are virtual simulation tokens. The platform operates on a transparent provably fair mechanism with equal winning odds.</p>
+            </div>
+            <div class="term-section">
+                <h3>2. User Conduct & Accounts</h3>
+                <p>Users are solely responsible for maintaining the security of their accounts. Any attempt to exploit system bugs, abuse live chat, or bypass security rules will result in an immediate permanent ban.</p>
+            </div>
+            <div class="term-section">
+                <h3>3. Deposits & Transactions</h3>
+                <p>Deposits are processed manually via active platform administrators through verification tickets. Ensure correct amounts are provided during ticket creation.</p>
+            </div>
+            <div class="term-section">
+                <h3>4. Acceptance of Risk</h3>
+                <p>By clicking accept, you acknowledge that you are participating voluntarily and agree to adhere to all community guidelines and admin decisions.</p>
+            </div>
+        </div>
+
+        <button class="btn-accept" id="acceptBtn">ACCEPT & CONTINUE</button>
+    </div>
+
+    <script>
+        document.getElementById("acceptBtn").addEventListener("click", () => {
+            localStorage.setItem("mornat_terms_accepted", "true");
+            window.location.href = "index.html";
+        });
+    </script>
+</body>
+</html>

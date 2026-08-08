@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MORNAT CASINO • Verification</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%23b8860b'/%3E%3Cpath d='M30 45 L50 25 L70 45 L70 75 L30 75 Z' fill='%23f5c443'/%3E%3Ctext x='50' y='70' font-size='42' font-weight='900' font-family='Orbitron, sans-serif' fill='%23000' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { background-color: #05070e; color: #ffffff; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+        .login-card { background: radial-gradient(circle at top, #0f172a 0%, #090d18 100%); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 20px; width: 100%; max-width: 420px; padding: 36px; box-shadow: 0 20px 50px rgba(0,0,0,0.8), 0 0 30px rgba(37, 99, 235, 0.2); text-align: center; }
+        .brand-logo-vector { width: 60px; height: 60px; margin: 0 auto 16px auto; border-radius: 50%; background: radial-gradient(circle, #fcd34d 0%, #b45309 100%); display: flex; align-items: center; justify-content: center; color: #000; font-weight: 900; font-family: 'Orbitron', sans-serif; font-size: 26px; box-shadow: 0 0 20px rgba(245, 196, 67, 0.4); border: 2px solid #f5c443; position: relative; }
+        .brand-logo-vector i { position: absolute; top: 6px; font-size: 12px; color: #000; }
+        .login-card h1 { font-family: 'Orbitron', sans-serif; font-size: 22px; letter-spacing: 2px; margin-bottom: 6px; }
+        .login-card p { font-size: 12px; color: #64748b; margin-bottom: 24px; line-height: 1.4; }
+        .form-group { text-align: left; margin-bottom: 16px; }
+        .form-group label { display: block; font-size: 11px; font-weight: 700; color: #64748b; margin-bottom: 6px; letter-spacing: 1px; }
+        .form-input { width: 100%; background: #04060c; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 10px; padding: 12px 14px; color: #fff; font-size: 14px; outline: none; }
+        .btn-action { width: 100%; padding: 12px; background: linear-gradient(135deg, #2563eb, #1d4ed8); border: none; border-radius: 10px; color: #fff; font-family: 'Orbitron', sans-serif; font-size: 13px; font-weight: 800; letter-spacing: 1px; cursor: pointer; box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3); margin-bottom: 16px; transition: transform 0.2s; }
+        .btn-action:hover { transform: translateY(-1px); }
+        .player-preview-box { display: flex; align-items: center; gap: 12px; background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 12px; padding: 10px 14px; margin-bottom: 16px; text-align: left; }
+        .preview-avatar { width: 45px; height: 45px; border-radius: 50%; border: 2px solid #eab308; object-fit: cover; background: #111; }
+        .preview-info strong { display: block; font-size: 14px; color: #fff; }
+        .preview-info small { font-size: 11px; color: #22c55e; font-weight: 700; }
+        .verify-box { background: rgba(37, 99, 235, 0.05); border: 1px dashed rgba(37, 99, 235, 0.3); border-radius: 12px; padding: 16px; margin-bottom: 16px; text-align: center; }
+        .verify-box span { font-size: 11px; color: #94a3b8; display: block; margin-bottom: 6px; }
+        .verify-code-display { font-family: 'Orbitron', sans-serif; font-size: 24px; font-weight: 900; color: #eab308; letter-spacing: 4px; background: #04060c; padding: 10px; border-radius: 8px; border: 1px solid rgba(234, 179, 8, 0.3); user-select: all; }
+        .verify-instruction { font-size: 11px; color: #64748b; margin-top: 8px; text-align: left; line-height: 1.4; }
+        .terms-link-box { margin-top: 16px; }
+        .terms-link-box a { color: #64748b; font-size: 11px; text-decoration: none; transition: color 0.2s; }
+        .terms-link-box a:hover { color: #eab308; text-decoration: underline; }
+        .hidden-element { display: none !important; }
+    </style>
+</head>
+<body>
+
+    <div class="login-card">
+        <div class="brand-logo-vector">
+            <i class="fa-solid fa-crown"></i>
+            <span>M</span>
+        </div>
+        <h1>MORNAT CASINO</h1>
+        <p>Roblox Profile Bio Verification</p>
+
+        <div class="form-group">
+            <label>ROBLOX USERNAME</label>
+            <input type="text" class="form-input" id="usernameInput" placeholder="Enter your Roblox username" autocomplete="off">
+        </div>
+
+        <button class="btn-action" id="acceptBtn">ACCEPT</button>
+
+        <div id="verificationSection" class="hidden-element">
+            <div class="player-preview-box">
+                <img id="previewAvatarImg" src="" class="preview-avatar" alt="Avatar">
+                <div class="preview-info">
+                    <strong id="previewUsernameTxt">Username</strong>
+                    <small><i class="fa-solid fa-check-circle"></i> Account Found</small>
+                </div>
+            </div>
+
+            <div class="verify-box">
+                <span>6-DIGIT VERIFICATION CODE:</span>
+                <div class="verify-code-display" id="generatedCodeDisplay">404223</div>
+                <div class="verify-instruction">
+                    <i class="fa-solid fa-circle-info" style="color: #eab308;"></i> 
+                    Copy this code and paste it into your <b>Roblox Profile Bio</b>, then click verify!
+                </div>
+            </div>
+
+            <button class="btn-action" id="verifyBtn" style="background: linear-gradient(135deg, #16a34a, #15803d); box-shadow: 0 4px 15px rgba(22, 163, 74, 0.4);">VERIFY & PLAY</button>
+        </div>
+
+        <div class="terms-link-box">
+            <a href="terms.html"><i class="fa-solid fa-file-contract"></i> Read Terms of Service</a>
+        </div>
+    </div>
+
+    <script>
+        if (localStorage.getItem("mornat_terms_accepted") !== "true") {
+            window.location.href = "terms.html";
+        }
+
+        const randomCode = Math.floor(100000 + Math.random() * 900000).toString();
+        document.getElementById("generatedCodeDisplay").textContent = randomCode;
+
+        const usernameInput = document.getElementById("usernameInput");
+        const acceptBtn = document.getElementById("acceptBtn");
+        const verificationSection = document.getElementById("verificationSection");
+        const previewAvatarImg = document.getElementById("previewAvatarImg");
+        const previewUsernameTxt = document.getElementById("previewUsernameTxt");
+        const verifyBtn = document.getElementById("verifyBtn");
+
+        let foundUserId = null;
+        let foundRealName = "";
+        let finalAvatarUrl = "";
+
+        // Çoxlu proksi dəstəyi ilə etibarlı fetch funksiyası
+        async function robustFetch(targetUrl, options = {}) {
+            const proxies = [
+                (url) => "https://api.allorigins.win/raw?url=" + encodeURIComponent(url),
+                (url) => "https://corsproxy.io/?" + encodeURIComponent(url)
+            ];
+
+            for (let proxyMaker of proxies) {
+                try {
+                    const proxyUrl = proxyMaker(targetUrl);
+                    const res = await fetch(proxyUrl, options);
+                    if (res.ok) return res;
+                } catch (err) {
+                    // Növbəti proksiyə keçir
+                }
+            }
+            throw new Error("All proxies failed");
+        }
+
+        // 1. ACCEPT DÜYMƏSİ
+        acceptBtn.addEventListener("click", async () => {
+            const typedName = usernameInput.value.trim();
+            if (!typedName) {
+                alert("Please enter a Roblox username first!");
+                return;
+            }
+
+            acceptBtn.disabled = true;
+            acceptBtn.textContent = "SEARCHING...";
+
+            try {
+                const targetUrl = "https://users.roblox.com/v1/usernames/users";
+                const res = await robustFetch(targetUrl, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        "usernames": [typedName],
+                        "excludeBannedUsers": false
+                    })
+                });
+
+                const data = await res.json();
+
+                if (data && data.data && data.data.length > 0) {
+                    const matchedUser = data.data[0];
+                    foundUserId = matchedUser.id;
+                    foundRealName = matchedUser.name;
+
+                    try {
+                        const thumbUrl = `https://thumbnails.roblox.com/v1/users/avatar-headshot?userIds=${foundUserId}&size=150x150&format=Png&isCircular=true`;
+                        const thumbRes = await robustFetch(thumbUrl);
+                        const thumbData = await thumbRes.json();
+
+                        if (thumbData && thumbData.data && thumbData.data.length > 0) {
+                            finalAvatarUrl = thumbData.data[0].imageUrl;
+                        } else {
+                            finalAvatarUrl = `https://tr.rbxcdn.com/30day-avatar-headshot/150/150/Avatar/Png/isCircular`;
+                        }
+                    } catch (err) {
+                        finalAvatarUrl = `https://tr.rbxcdn.com/30day-avatar-headshot/150/150/Avatar/Png/isCircular`;
+                    }
+
+                    previewUsernameTxt.textContent = foundRealName;
+                    previewAvatarImg.src = finalAvatarUrl;
+                    
+                    verificationSection.classList.remove("hidden-element");
+                    acceptBtn.style.display = "none";
+                    usernameInput.disabled = true;
+                } else {
+                    alert("❌ Roblox user not found! Please check if the username is correct.");
+                    acceptBtn.disabled = false;
+                    acceptBtn.textContent = "ACCEPT";
+                }
+            } catch (e) {
+                console.error("Connection error: ", e);
+                alert("⚠️ Error connecting to Roblox. Please try again.");
+                acceptBtn.disabled = false;
+                acceptBtn.textContent = "ACCEPT";
+            }
+        });
+
+        // 2. VERIFY & PLAY DÜYMƏSİ
+        verifyBtn.addEventListener("click", async () => {
+            verifyBtn.disabled = true;
+            verifyBtn.textContent = "CHECKING BIO ON ROBLOX...";
+
+            try {
+                const timestamp = new Date().getTime();
+                const profileUrl = `https://users.roblox.com/v1/users/${foundUserId}?v=${timestamp}`;
+                
+                const bioRes = await robustFetch(profileUrl, {
+                    headers: {
+                        'Cache-Control': 'no-cache',
+                        'Pragma': 'no-cache'
+                    }
+                });
+                
+                const bioData = await bioRes.json();
+                const userBio = bioData.description || "";
+
+                if (userBio.includes(randomCode)) {
+                    localStorage.setItem("mornat_username", foundRealName);
+                    localStorage.setItem("mornat_avatar", finalAvatarUrl);
+                    localStorage.setItem("mornat_logged_in", "true");
+
+                    window.location.href = "main.html";
+                } else {
+                    alert(`❌ ERROR: Code '${randomCode}' was NOT found in your Roblox profile bio! Please add it to your bio and click verify again.`);
+                    verifyBtn.disabled = false;
+                    verifyBtn.textContent = "VERIFY & PLAY";
+                }
+
+            } catch (err) {
+                console.error("Bio Error: ", err);
+                alert("⚠️ Verification Error: Could not check Roblox profile. Make sure the code is in your bio and try again.");
+                verifyBtn.disabled = false;
+                verifyBtn.textContent = "VERIFY & PLAY";
+            }
+        });
+    </script>
+</body>
+</html>
